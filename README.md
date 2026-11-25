@@ -104,34 +104,18 @@ Treat chapter definitions as stable for a mounted presentation. Remount to
 replace a complete presentation. Avoid nesting the page in an ancestor with
 scroll containment: the component tracks the browser window.
 
-## Example and development
+## Try the example
 
-[examples/basic](examples/basic) is an independent two-chapter application.
-After the package is published, it can be installed and run on its own:
-
-```sh
-cd examples/basic
-npm install
-npm run dev
-```
-
-Repository validation tests the actual npm tarball, not source aliases:
+[The basic example](./examples/basic) shows a two-chapter presentation and
+standalone plots. From the repository root with Node.js 24:
 
 ```sh
 npm ci
-npx playwright install chromium
-npm test
+npm run dev
 ```
 
-The test command builds ESM and declarations, packs the allowlisted files,
-installs the tarball into an isolated ignored consumer, type-checks and builds
-that consumer, then runs browser tests against its production build. Checks
-cover continuous scrolling, pinning, reverse navigation, mobile layout,
-reduced motion, equations/fonts, and short afterword anchors.
-
-After publication, `npm test -- --published` runs the same consumer checks
-against the exact manifest version installed from your configured registry.
-The release workflow verifies both anonymous registry access and installation.
+Open the URL Vite prints. Add `?view=plots` to see the standalone plots.
+See the [contributor guide](./CONTRIBUTING.md) for development, testing, and releases.
 
 ## Scientific visuals and numerical helpers
 
@@ -227,48 +211,7 @@ The numerical entry point has no React, motion, or DOM dependency:
 Slide players, trained quantizers, numerical decomposition solvers, exhaustive
 allocation APIs, paper assets, and benchmark datasets remain out of scope.
 
-## Releases
-
-CI checks pull requests and `main`. Publishing is a separate, manually invoked
-[workflow](.github/workflows/publish.yml), restricted to a version tag matching
-the package manifest. It rebuilds and tests the tarball before publishing.
-Release jobs do not use dependency caches.
-
-Registry metadata may lag behind a successful publish. Verification retries
-briefly; if it still fails, investigate without republishing the version.
-Run the workflow on `main` with `verify_only` enabled to repeat validation and
-check the manifest version on npm without publishing.
-
-### One-time bootstrap
-
-1. As npm user `amitport`, enable 2FA and create a short-lived granular token
-   with permission to create/publish packages under `@amitport`, and 2FA bypass
-   for this one automated publication.
-2. Save it as repository Actions secret `NPM_BOOTSTRAP_TOKEN`. Never put it in
-   source, issues, command arguments, or chat.
-3. Create and push the matching version tag. Run **Publish to npm** on that tag
-   with `bootstrap` enabled.
-4. Verify the package, then revoke the token and remove the GitHub secret.
-5. In npm package settings, configure a GitHub Actions trusted publisher:
-   user **amitport**, repository **react-scrollytelling**, workflow
-   **publish.yml**, no environment. Allow direct `npm publish`.
-
-### Subsequent releases
-
-Update the package and example dependency versions, update the lockfile,
-commit, and tag:
-
-```sh
-npm version patch
-git push origin main --follow-tags
-gh workflow run publish.yml --ref v0.1.1
-```
-
-Use the actual new version in place of `v0.1.1`. Leave `bootstrap` disabled.
-Trusted publishing uses GitHub OIDC, so no persistent npm token is needed.
-Verify registry metadata and installation before marking a release complete.
-Review [npm trusted-publisher documentation](https://docs.npmjs.com/trusted-publishers/)
-for current account and CLI requirements.
+## Third-party notices
 
 Bundled KaTeX assets retain their upstream notices in
 `dist/THIRD_PARTY_NOTICES.txt`; the JavaScript dependencies are external.

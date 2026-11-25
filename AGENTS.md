@@ -22,23 +22,24 @@
   overlaps. Use outlines/shapes as well as color; keep legends consistent.
 
 ## Validation
-- Use Node 24, as CI does. Target affected tests while iterating; run `npm test`
-  before a release. It covers type checking, builds, numerical/render tests,
-  and a real packed-package consumer with browser tests.
+- Use Node 24, as CI does. Use `npm run test:unit` for numerical/render tests
+  and `npm run test:package` for the packed consumer and browser checks.
+  Run `npm test` before a release. See the [contributor guide](CONTRIBUTING.md).
 - Add focused regressions for changed behavior; visually inspect changed plots.
   Do not substitute source symlinks for packed-consumer verification.
 - Documentation-only changes need review, not a local application build.
 
 ## Dependencies and releases
 - Respect the configured local npm registry. Never commit machine-specific
-  registry settings, credentials, or temporary `file:` dependencies.
+  registry settings, credentials, or temporary `file:` dependencies. The basic
+  example's permanent workspace link points to the root package.
 - Publish only for an approved release/consumer update, not for documentation
-  edits. Update the manifest, lockfile, and basic example dependency together.
+  edits. Update the root manifest and lockfile together.
 - Commit the tested changes, create the matching `v<version>` tag, and dispatch
   [publish.yml](.github/workflows/publish.yml) on that tag using trusted OIDC
   publishing (`bootstrap` disabled).
 - Verify public metadata, tarball integrity, and public-registry installation.
   Registry visibility can lag: use `verify_only` after a successful publication,
-  never republish the same version. Follow [release guidance](README.md#releases).
+  never republish the same version. Follow [release guidance](CONTRIBUTING.md#releases).
 - If a local mirror lags, verify the release workflow's tarball against public
   `dist.integrity` before consumer adoption; do not bypass the configured registry.

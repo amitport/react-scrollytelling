@@ -84,4 +84,4 @@ jobs:
       - name: Test installation from the public registry
         env:
           NPM_CONFIG_USERCONFIG: /dev/null
-        run: npm test -- --published
+        run: npm run test:package -- --published
